@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Professionnels Misstick3D</title>
+<meta name="description" content="Impression 3D pour les professionnels : conception, prototypage, petites séries et pièces techniques en PLA, PETG et TPU. Devis sous 48 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, pour des acheteurs pros : sobre, chaleureux, classe
+   IDEA un atelier de finition : papier crème, bois clair, bronze
+   PICTURE une pièce technique en cours d'impression, couche par couche, sous la buse
+   COLOUR crème, beige clair, beige foncé, expresso, accent bronze ; PETG ardoise, TPU sauge
+   TYPE Cormorant Garamond 600 pour les titres + Jost pour le texte
+   LAYOUT titre et appels à gauche, plateau à droite ; sur téléphone titre, plateau, boutons */
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e9,#1d1814);--ink:light-dark(#2e2620,#f3ece0);--soft:light-dark(#6e6255,#bfb3a3);--line:light-dark(#e2d6c3,#3a3129);--panel:light-dark(#efe5d4,#26201b);--beige:light-dark(#e8dbc4,#2b241e);--taupe:#a68a64;--or:light-dark(#9c6a3a,#c99a62);--orD:light-dark(#7d5229,#ddb27c);--bl:light-dark(#5f7887,#8ea6b4);--gr:light-dark(#75855f,#a3b38a);--plate:#2e2620}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{font-variant-numeric:lining-nums;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,5.2vw,64px)}
+h2{font-size:clamp(32px,3.8vw,46px);margin-bottom:12px}
+h3{font-size:24px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 12px max(5vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:26px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--or)}
+.logo i{display:inline-grid;gap:2px;font-style:normal}
+.logo i span{display:block;height:4px;border-radius:2px;background:var(--or)}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-weight:500}
+.nav ul a:hover{color:var(--orD)}
+.btn{letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:4px;font:500 15px Jost,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.or{background:var(--or);border-color:var(--or);color:#fbf7f0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:4px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:500}
+.chip::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.fig{position:relative;min-height:420px;border-radius:8px;overflow:hidden;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(120px)}}
+@media(prefers-reduced-motion:reduce){#nozzle{animation:none}html{scroll-behavior:auto}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--bg)}
+.card p{color:var(--soft);margin:8px 0 0}
+.ico{width:44px;height:44px;margin-bottom:14px}
+.dark{background:var(--plate);color:#f3ece0}
+.dark .lead,.dark .muted{color:#c9bba7}
+.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.spool{border:1px solid #4a3f35;border-radius:8px;padding:22px;background:#382f28}
+.spool svg{width:84px;height:84px;display:block;margin-bottom:12px}
+.spool dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;font-size:15px}
+.spool dt{color:#b3a48f}
+.spool dd{margin:0}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.dark .note{color:#b3a48f}
+.steps{padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--taupe)}
+.steps li{list-style:none;padding:18px 18px 0 0}
+.steps b{display:block;font:600 52px/1 "Cormorant Garamond",Georgia,serif;color:var(--or);margin-bottom:8px}
+.steps ol{padding:0;margin:0;display:contents}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.perso{background:var(--beige)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;padding:0;list-style:none}
+.ideas li{padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+form{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Jost,sans-serif;padding:11px 12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--gr) 14%,var(--bg));border:1px solid var(--gr);font-size:15px}
+.ok.show{display:block}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);font-size:15px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.foot ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.muted{color:var(--soft)}
+fieldset{border:0;border-top:1px solid var(--line);padding:16px 0 0;margin:0;display:grid;gap:14px}
+legend{font:600 24px "Cormorant Garamond",Georgia,serif;padding:0 8px 0 0}
+.hint{margin:0;font-size:14px;color:var(--soft)}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ck{display:flex;align-items:center;gap:10px;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.ck input{width:18px;height:18px;flex:none;accent-color:var(--or);margin:0}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qwrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.qside{position:sticky;top:90px}
+.hp{position:absolute;left:-9999px}
+h1,h2,h3,legend,.logo,.steps b{font-variant-numeric:lining-nums}
+.ok.err{background:color-mix(in srgb,#b3261e 10%,var(--bg));border-color:#b3261e}
+.ahead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+#avis-google{margin-top:8px}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.rev{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.stars{color:var(--or);letter-spacing:2px;font-size:18px}
+.rev footer{border:0;font-size:14px;color:var(--soft);margin-top:auto}
+.empty{grid-column:1/-1;background:var(--bg);border:1px dashed var(--taupe);border-radius:8px;padding:28px;text-align:center}
+.empty .stars{font-size:28px;opacity:.5}
+@media(max-width:900px){.qwrap{grid-template-columns:minmax(0,1fr)}.qside{position:static}.reviews{grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}}
+@media(max-width:600px){.checks,.row3{grid-template-columns:minmax(0,1fr)}}
+.sup{font-size:13px;color:var(--soft);margin-top:20px}
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.grid4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.shop,.mat{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}.fig{min-height:340px}}
+@media(max-width:600px){.nav ul{margin:0;gap:14px;font-size:15px}.grid4,.steps,.ideas,.row2,.foot{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}}
+#nozzle{animation:sweep 4s ease-in-out infinite alternate}
+.nav ul a[aria-current=page]{color:var(--or);text-decoration:underline;text-underline-offset:6px}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.door{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:8px;text-decoration:none;border:1px solid var(--line);background:var(--bg);min-height:250px}
+.door.pro{background:var(--plate);color:#f3ece0;border-color:var(--plate)}
+.door.pro p{color:#c9bba7}
+.door p{color:var(--soft);margin:0}
+.door .go{margin-top:auto;font-weight:500;color:var(--or)}
+.door.pro .go{color:#ddb27c}
+.door:hover{border-color:var(--or)}
+.door h2{margin:0}
+.kicker{font-size:15px;color:var(--soft);margin:0}
+.pagehead{background:var(--panel)}
+.pagehead.pro{background:var(--plate);color:#f3ece0}
+.pagehead.pro .lead{color:#c9bba7}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.facts div{border-top:1px solid var(--taupe);padding-top:12px}
+.facts b{display:block;font:600 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;margin-bottom:4px}
+.formhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.formhead p{margin:0}
+.gcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px}
+.gcard .g{width:52px;height:52px}
+.gbtns{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.facts{grid-template-columns:minmax(0,1fr)}.gcard{grid-template-columns:auto minmax(0,1fr)}.gbtns{grid-column:1/-1}}
+@media(max-width:600px){.choice{grid-template-columns:minmax(0,1fr)}}
+#avis-wait{margin-top:20px}
+#avis{scroll-margin-top:70px}
+
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="logo" href="index.html" aria-label="Misstick3D, accueil"><i aria-hidden="true"><span style="width:18px"></span><span style="width:14px"></span><span style="width:18px"></span></i>Misstick<b>3D</b></a>
+    <ul><li><a href="index.html">Accueil</a></li><li><a href="professionnels.html" aria-current="page">Professionnels</a></li><li><a href="particuliers.html">Particuliers</a></li><li><a href="index.html#avis">Avis clients</a></li></ul>
+  </nav>
+</header>
+<main>
+<section class="band pagehead pro">
+  <div class="wrap">
+    <h1>Espace professionnels</h1>
+    <p class="lead" style="margin-top:14px">Un interlocuteur unique, du fichier ou du croquis jusqu'à la pièce finie, avec un devis clair avant chaque production.</p>
+    <div class="facts">
+      <div><b>48 h</b>Devis détaillé en jours ouvrés</div>
+      <div><b>1 à 300+</b>Pièces, sans moule ni minimum élevé</div>
+      <div><b>3</b>Matériaux : PLA, PETG, TPU</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Nos prestations</h2>
+    <div class="grid4">
+      <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="var(--or)" stroke-width="3"><path d="M8 34 22 8l14 26z"/><path d="M14 34h16"/></svg><h3>Conception 3D</h3><p>Modélisation à partir d'un croquis, de cotes ou d'une pièce existante à reproduire. Fichiers STL et STEP fournis.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="var(--or)" stroke-width="3"><rect x="8" y="8" width="28" height="28" rx="4"/><path d="M8 18h28M8 27h28"/></svg><h3>Prototypage</h3><p>Validez une forme, un assemblage ou une ergonomie avant de lancer l'outillage ou l'injection.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="var(--or)" stroke-width="3"><rect x="5" y="14" width="10" height="20"/><rect x="17" y="14" width="10" height="20"/><rect x="29" y="14" width="10" height="20"/></svg><h3>Petites séries</h3><p>De quelques unités à quelques centaines de pièces, sans moule ni minimum de commande élevé.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="var(--or)" stroke-width="3"><circle cx="22" cy="22" r="8"/><path d="M22 4v8M22 32v8M4 22h8M32 22h8"/></svg><h3>Pièces techniques</h3><p>Supports, gabarits, boîtiers, pièces de rechange introuvables, joints et protections souples.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="devis" style="background:var(--panel)">
+  <div class="wrap qwrap">
+    <aside class="qside">
+      <h2>Votre projet</h2>
+      <p class="lead">Ce questionnaire nous permet de cerner votre besoin et de vous envoyer un devis précis : prix unitaire, prix par quantité et délai.</p>
+      <details open><summary>Quels fichiers puis-je envoyer ?</summary><p>STL, STEP, 3MF ou OBJ, par un lien de partage (WeTransfer, Google Drive...). Sans fichier, une photo cotée ou un plan suffit : la conception est alors chiffrée à part.</p></details>
+      <details><summary>Quelle taille maximale ?</summary><p>Jusqu'à environ 22 × 22 × 25 cm d'un seul tenant ; au-delà, la pièce est imprimée en plusieurs parties assemblées.</p></details>
+      <details><summary>Établissez-vous des factures ?</summary><p>Oui, chaque commande professionnelle donne lieu à une facture.</p></details>
+      <details><summary>Mes fichiers restent-ils confidentiels ?</summary><p>Oui, ils ne sont ni partagés ni réutilisés. Un accord de confidentialité peut être signé sur demande.</p></details>
+    </aside>
+    <form id="fPro" novalidate>
+      <div class="formhead"><h3>Questionnaire professionnel</h3><p class="hint">Environ 3 minutes · * champs obligatoires</p></div>
+      <fieldset><legend>1. Votre entreprise</legend>
+        <div class="row2">
+          <label for="dSoc">Entreprise *<input id="dSoc" name="Entreprise" required autocomplete="organization"></label>
+          <label for="dSect">Secteur d'activité<select id="dSect" name="Secteur"><option>Industrie, mécanique</option><option>Artisanat, BTP</option><option>Commerce, boutique</option><option>Santé, bien-être</option><option>Électronique, informatique</option><option>Événementiel, marketing</option><option>Architecture, design</option><option>Association, collectivité, école</option><option>Autre</option></select></label>
+        </div>
+        <div class="row2">
+          <label for="dNom">Nom du contact *<input id="dNom" name="Contact" required autocomplete="name"></label>
+          <label for="dFonc">Fonction<input id="dFonc" name="Fonction" autocomplete="organization-title"></label>
+        </div>
+        <div class="row2">
+          <label for="dMail">E-mail *<input id="dMail" name="email" type="email" required autocomplete="email"></label>
+          <label for="dTel">Téléphone<input id="dTel" name="Telephone" type="tel" autocomplete="tel"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>2. Pourquoi l'impression 3D ?</legend>
+        <p class="hint">Plusieurs réponses possibles.</p>
+        <div class="checks">
+          <label class="ck"><input type="checkbox" name="Raison" value="Prototype avant production">Prototype avant production</label>
+          <label class="ck"><input type="checkbox" name="Raison" value="Pièce de rechange introuvable">Pièce de rechange introuvable</label>
+          <label class="ck"><input type="checkbox" name="Raison" value="Petite série sans moule">Petite série sans moule</label>
+          <label class="ck"><input type="checkbox" name="Raison" value="Outillage, gabarit, support">Outillage, gabarit, support</label>
+          <label class="ck"><input type="checkbox" name="Raison" value="Présentoir, objet marketing">Présentoir, objet marketing</label>
+          <label class="ck"><input type="checkbox" name="Raison" value="Maquette, démonstration">Maquette, démonstration</label>
+          <label class="ck"><input type="checkbox" name="Raison" value="Réduire coûts ou délais">Réduire coûts ou délais</label>
+          <label class="ck"><input type="checkbox" name="Raison" value="Autre">Autre</label>
+        </div>
+        <label for="dDesc">Décrivez votre besoin et le problème à résoudre *<textarea id="dDesc" name="Besoin" required placeholder="Ex. : un support pour fixer nos capteurs sur la ligne de production, l'ancien a cassé et n'est plus fabriqué."></textarea></label>
+      </fieldset>
+      <fieldset><legend>3. Utilisation de la pièce</legend>
+        <div class="row2">
+          <label for="dLieu">Environnement<select id="dLieu" name="Environnement"><option>Intérieur</option><option>Extérieur (soleil, pluie)</option><option>Atelier, machine</option><option>Je ne sais pas</option></select></label>
+          <label for="dDim">Dimensions approximatives<input id="dDim" name="Dimensions" placeholder="Ex. : 12 × 8 × 5 cm"></label>
+        </div>
+        <p class="hint">Contraintes particulières :</p>
+        <div class="checks">
+          <label class="ck"><input type="checkbox" name="Contraintes" value="Chaleur">Chaleur</label>
+          <label class="ck"><input type="checkbox" name="Contraintes" value="Chocs, efforts">Chocs, efforts</label>
+          <label class="ck"><input type="checkbox" name="Contraintes" value="Souplesse">Souplesse</label>
+          <label class="ck"><input type="checkbox" name="Contraintes" value="Précision, assemblage">Précision, assemblage</label>
+          <label class="ck"><input type="checkbox" name="Contraintes" value="Aspect esthétique">Aspect esthétique</label>
+          <label class="ck"><input type="checkbox" name="Contraintes" value="Humidité, produits">Humidité, produits</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>4. Fichiers et prestation</legend>
+        <div class="row2">
+          <label for="dSvc">Prestation<select id="dSvc" name="Prestation"><option>Impression seule (j'ai le fichier)</option><option>Conception + impression</option><option>Conception seule</option><option>Je ne sais pas encore</option></select></label>
+          <label for="dFic">Ce dont je dispose<select id="dFic" name="Fichiers"><option>Fichier 3D (STL, STEP...)</option><option>Plan ou croquis coté</option><option>Pièce existante à reproduire</option><option>Seulement une idée</option></select></label>
+        </div>
+        <label for="dLien">Lien vers vos fichiers ou photos<input id="dLien" name="Lien fichiers" type="url" placeholder="https://"></label>
+      </fieldset>
+      <fieldset><legend>5. Quantités, délai, budget</legend>
+        <div class="row3">
+          <label for="dQte">Quantité<input id="dQte" name="Quantite" type="number" min="1" value="10" inputmode="numeric"></label>
+          <label for="dFreq">Fréquence<select id="dFreq" name="Frequence"><option>Commande unique</option><option>Quelques fois par an</option><option>Récurrente (mensuelle)</option></select></label>
+          <label for="dMat">Matériau<select id="dMat" name="Materiau"><option>À définir ensemble</option><option>PLA</option><option>PETG</option><option>TPU</option></select></label>
+        </div>
+        <div class="row3">
+          <label for="dCoul">Couleur<input id="dCoul" name="Couleur" placeholder="Ex. : noir mat"></label>
+          <label for="dDelai">Délai souhaité<select id="dDelai" name="Delai"><option>Pas pressé</option><option>Sous 2 semaines</option><option>Sous 1 semaine</option><option>Urgent (moins de 72 h)</option></select></label>
+          <label for="dBud">Budget indicatif<select id="dBud" name="Budget"><option>Je ne sais pas</option><option>Moins de 100 €</option><option>100 à 500 €</option><option>500 à 2 000 €</option><option>Plus de 2 000 €</option></select></label>
+        </div>
+        <label for="dSrc">Comment nous avez-vous connus ?<select id="dSrc" name="Source"><option>Recherche Google</option><option>Bouche-à-oreille</option><option>Réseaux sociaux</option><option>Salon, événement</option><option>Autre</option></select></label>
+      </fieldset>
+      <label class="ck"><input type="checkbox" id="dRgpd" required><span>J'accepte que ces informations servent uniquement à traiter ma demande (<a href="mentions-legales.html#confidentialite">confidentialité</a>). *</span></label>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn or" type="submit">Envoyer le questionnaire</button>
+      <div class="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap foot">
+    <div><a class="logo" href="index.html">Misstick<b>3D</b></a><p class="muted" style="margin-top:8px">Conception et impression 3D en PLA, PETG et TPU, pour les professionnels et les particuliers.</p></div>
+    <div><strong>Contact</strong><ul><li class="js-mail"></li><li><a href="professionnels.html#devis">Questionnaire professionnel</a></li><li><a href="particuliers.html#demande">Demande particulier</a></li><li><a href="index.html#avis">Avis clients</a></li></ul></div>
+    <div><strong>Informations</strong><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li><li><a href="cgv.html">Conditions de vente</a></li></ul></div>
+  </div>
+  <p class="wrap sup">© <span class="js-yr"></span> Misstick3D, Lisières de la Touche, 16730 Linars. SIRET 820 240 901 00026. TVA non applicable, art. 293 B du CGI.</p>
+</footer>
+<script>
+{
+const EMAIL = "misstickrealms@gmail.com";
+// ===== À COMPLÉTER =====
+// Lien de votre fiche Google (pour VOIR les avis) : dans Google Maps, ouvrez votre fiche > Partager > copier le lien
+const GOOGLE_FICHE = "https://share.google/GLlo2fdoJpGnZ1OEn";
+// Lien pour LAISSER un avis : fiche Google Business > « Demander des avis » > copier le lien (ex. https://g.page/r/XXXX/review)
+const GOOGLE_AVIS = "https://www.google.com/maps/place//data=!4m3!3m2!1s0x47fe2dbd53a25c51:0xb446b39e69d345d5!12e1";
+// ========================
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.js-yr').forEach(e => e.textContent = new Date().getFullYear());
+document.querySelectorAll('.js-mail').forEach(e => e.textContent = EMAIL);
+const FICHE = GOOGLE_FICHE || 'https://www.google.com/maps/search/' + encodeURIComponent('Misstick3D Linars');
+document.querySelectorAll('.js-fiche').forEach(a => a.href = FICHE);
+document.querySelectorAll('.js-avis').forEach(a => a.href = GOOGLE_AVIS || FICHE);
+
+const mats = [
+  {n:'PLA', c:'#c08a55', t:'Le polyvalent', d:'Rigide, précis, beau rendu de surface et large choix de couleurs.', p:[['Usage','Prototypes, maquettes, présentoirs, déco'],['Chaleur','jusqu\'à environ 55 °C'],['Souplesse','rigide'],['Extérieur','déconseillé']]},
+  {n:'PETG', c:'#7e97a5', t:'Le résistant', d:'Plus solide aux chocs et à la chaleur, peu sensible à l\'humidité.', p:[['Usage','Pièces fonctionnelles, boîtiers, fixations'],['Chaleur','jusqu\'à environ 75 °C'],['Souplesse','légèrement flexible'],['Extérieur','oui']]},
+  {n:'TPU', c:'#8f9f77', t:'Le flexible', d:'Caoutchouteux, absorbe les chocs et revient à sa forme.', p:[['Usage','Joints, protections, amortisseurs, coques'],['Dureté','environ 95 Shore A'],['Souplesse','souple'],['Extérieur','oui']]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spool = c => `<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#4a3f35"/><circle cx="42" cy="42" r="33" fill="${c}"/>${[29,25,21].map(r=>`<circle cx="42" cy="42" r="${r}" fill="none" stroke="#000" stroke-opacity=".16"/>`).join('')}<circle cx="42" cy="42" r="15" fill="#4a3f35"/><circle cx="42" cy="42" r="7" fill="#2e2620"/></svg>`;
+if($('mat')) $('mat').innerHTML = mats.map(m => `<div class="spool">${spool(m.c)}<h3>${m.n} <span class="muted" style="font-weight:500">· ${m.t}</span></h3><p class="muted" style="margin-top:8px">${m.d}</p><dl>${m.p.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`).join('');
+
+// Formulaires : envoyés directement dans votre boîte mail par FormSubmit (gratuit, sans compte).
+// Au tout premier envoi, FormSubmit vous écrit pour confirmer l'adresse : cliquez sur « Activate Form ».
+function hook(id, subject){
+  const f = document.getElementById(id), ok = f.querySelector('.ok'), btn = f.querySelector('button[type=submit]');
+  const say = (t, err) => { ok.textContent = t; ok.classList.add('show'); ok.classList.toggle('err', !!err); };
+  if(new URLSearchParams(location.search).get('envoye') === id){ say('Merci ! Votre message est bien parti. Réponse sous 48 h ouvrées.'); setTimeout(() => f.scrollIntoView({block:'center'}), 300); }
+  // Envoi classique (page FormSubmit puis retour sur le site) : utilisé si l'envoi direct échoue
+  const classic = data => {
+    const back = location.origin + location.pathname + '?envoye=' + id;
+    const h = document.createElement('form'); h.method = 'POST'; h.action = 'https://formsubmit.co/' + EMAIL; h.hidden = true;
+    Object.entries({...data, _next: back}).forEach(([k,v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; h.appendChild(i); });
+    document.body.appendChild(h); h.submit();
+  };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll('[required]')].find(x => x.type==='checkbox' ? !x.checked : (!x.value.trim() || (x.type==='email' && !/^\S+@\S+\.\S+$/.test(x.value))));
+    if(bad){ say('Merci de compléter : « ' + (bad.closest('label').textContent.split('\n')[0].replace('*','').trim()) + ' ».', true); bad.focus(); return; }
+    const data = {};
+    for(const [k,v] of new FormData(f)){ if(k==='_honey' && v) return; if(k==='_honey') continue; data[k] = data[k] ? data[k] + ', ' + v : v; }
+    data._subject = subject + ' - ' + (data.Entreprise || data.Nom || '');
+    data._template = 'table'; data._captcha = 'false';
+    btn.disabled = true; say('Envoi en cours...');
+    try{
+      const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      say('Merci ! Votre message est bien parti. Réponse sous 48 h ouvrées.'); f.reset();
+      btn.disabled = false;
+    }catch(err){
+      console.warn('FormSubmit :', err.message);
+      say('Envoi en cours via notre service de formulaire...');
+      classic(data);
+    }
+  });
+}
+// Si le widget d'avis ne s'est pas affiché (aperçu hors ligne, bloqueur), on montre un message
+setTimeout(() => { const w = document.querySelector('[id^=featurable-]'); if(w && !w.children.length && $('avis-wait')) $('avis-wait').hidden = false; }, 4000);
+if($('fPerso')) hook('fPerso', 'Demande particulier');
+if($('fPro')) hook('fPro', 'Questionnaire professionnel');
+
+// Illustration : pièce imprimée couche par couche
+const s = $('scene');
+if(s){
+const L = 9, base = 505, n = 26, cx = 400;
+const hw = i => i<4 ? 210 : i<9 ? 170 : i<16 ? 170 - (i-9)*6 : 128;
+let layers = '';
+for(let i=0;i<n;i++){
+  const y = base - (i+1)*L, w = hw(i);
+  const last = i===n-1;
+  const x0 = cx - w, x1 = last ? cx + 20 : cx + w;
+  layers += `<rect x="${x0}" y="${y}" width="${x1-x0}" height="${L-1}" rx="4" fill="${i%2?'#c99a68':'#b9824f'}"/>`;
+  if(i>=9 && !last) layers += `<rect x="${cx-46}" y="${y}" width="92" height="${L-1}" fill="var(--panel)"/>`;
+}
+let grid = '';
+for(let x=40;x<800;x+=40) grid += `<line x1="${x}" y1="0" x2="${x}" y2="600" />`;
+for(let y=20;y<600;y+=40) grid += `<line x1="0" y1="${y}" x2="800" y2="${y}" />`;
+const topY = base - n*L;
+s.innerHTML = `
+  <g stroke="var(--line)" stroke-width="1">${grid}</g>
+  <rect x="0" y="70" width="800" height="16" fill="#b8a68c"/><rect x="0" y="70" width="800" height="4" fill="#d8cab4"/>
+  <rect x="90" y="${base}" width="620" height="26" rx="5" fill="#3a3029"/>
+  <rect x="90" y="${base}" width="620" height="5" rx="2" fill="#57493d"/>
+  <ellipse cx="${cx}" cy="${base+48}" rx="300" ry="12" fill="#000" opacity=".08"/>
+  <rect x="${cx-210}" y="${base-36}" width="22" height="36" fill="#000" opacity=".08"/>
+  ${layers}
+  <path d="M${cx+20} ${topY+4} L${cx+128} ${topY+4}" stroke="#b9824f" stroke-width="3" stroke-dasharray="4 6" opacity=".5"/>
+  <g id="nozzle">
+    <path d="M${cx+20} 120 C ${cx+60} 100, ${cx+90} 90, ${cx+120} 80" fill="none" stroke="#b9824f" stroke-width="4"/>
+    <rect x="${cx-30}" y="78" width="100" height="70" rx="8" fill="#3a3029"/>
+    <rect x="${cx-30}" y="78" width="100" height="10" rx="4" fill="#5a4b3e"/>
+    <circle cx="${cx+20}" cy="113" r="20" fill="#2e2620"/><circle cx="${cx+20}" cy="113" r="6" fill="#5a4b3e"/>
+    <rect x="${cx}" y="148" width="40" height="${topY-178}" fill="#cbbda8"/>
+    <rect x="${cx-4}" y="${topY-48}" width="48" height="26" rx="3" fill="#a68a64"/>
+    <path d="M${cx+8} ${topY-22} L${cx+32} ${topY-22} L${cx+24} ${topY-6} L${cx+16} ${topY-6} Z" fill="#8a6a45"/>
+    <circle cx="${cx+20}" cy="${topY-2}" r="5" fill="#b9824f"/>
+  </g>`;
+}
+}
+
+</script>
+</body>
+</html>
